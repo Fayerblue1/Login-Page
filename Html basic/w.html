@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>formulir pendaftaran</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Formulir pendaftaran online</h1><br>
+
+    <form action="#">
+        <label for="name">Nama lengkap</label><br>
+        <input type="text" placeholder="Masukan Nama Lengkap" required><br><br>
+
+        <label for="email">Email</label><br>
+        <input type="email" placeholder="Masukan email" required><br><br>
+
+        <label for="Jenis kelamin">Jenis kelamin</label><br>
+        <input type="Radio" name="Gender" value="male" required>
+        <label for="male">laki-laki</label><br>
+        <input type="Radio" name="Gender" value="Female" required>
+        <label for="Female">Prempuan</label><br><br>
+
+        <label for="kursus">Pilih kursus:</label><br>
+        <select name="kursus" id="kursus" required>
+            <option value="" disabled selected>Pilih kursus</option>
+            <option value="Memasak">memasak</option>
+            <option value="Menggambar">Menggambar</option>
+            <option value="Berenang">Berenang</option>
+            <option value="Sepakbola">Sepakbola</option>
+            <option value="Berkuda">Berkuda</option>
+        </select><br><br>
+        
+        <label for="Deksripsi">Komentar tambahan</label><br>
+        <textarea name="Deksripsi" id="Deksripsi" rows="5" cols="40" placeholder="Tulis Komentar..."></textarea><br><br>
+
+        
+        <button>Daftar Sekarang</button>
+
+    </form>
+    
+</body>
+</html>
