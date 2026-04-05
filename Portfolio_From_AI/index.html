@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio – Nama Kamu</title>
+  <meta name="description" content="Portfolio sederhana tanpa JavaScript: tentang, proyek, skill, dan kontak." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0f1221;
+      --card: #151936;
+      --soft: #1d2248;
+      --text: #e6e8ff;
+      --muted: #a8b0ff;
+      --accent: #7c9cff;
+      --accent-2: #57e6c4;
+      --ring: 2px solid #7c9cff55;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 80% -10%, #26306866, transparent 60%),
+                  radial-gradient(900px 500px at -10% 10%, #1a6a5a33, transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* Layout */
+    .container{width:min(1100px, 92%); margin-inline:auto}
+    header{position:sticky; top:0; z-index:10; backdrop-filter: blur(10px);}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 0;}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.5px}
+    .brand .dot{width:10px;height:10px;border-radius:50%; background:linear-gradient(45deg, var(--accent), var(--accent-2)); box-shadow:0 0 20px #7c9cff;}
+    .links{display:flex; gap:18px; flex-wrap:wrap}
+    .links a{opacity:.9}
+    .links a:hover{opacity:1; text-decoration:underline}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns: 1.2fr .8fr; align-items:center; gap:28px; padding:54px 0 28px}
+    .tag{display:inline-flex; gap:8px; align-items:center; background:linear-gradient(0deg, #ffffff10, #ffffff06); border:1px solid #ffffff12; padding:6px 10px; border-radius:999px; font-size:.88rem; color:var(--muted)}
+    .tag .pill{width:8px;height:8px;border-radius:999px;background:var(--accent)}
+    .hero h1{font-size:clamp(28px, 5vw, 52px); line-height:1.1; margin:14px 0}
+    .hero p{color:var(--muted); max-width:55ch}
+    .cta{margin-top:20px; display:flex; gap:12px; flex-wrap:wrap}
+    .btn{padding:12px 16px; border-radius:12px; border:1px solid #ffffff20; background:linear-gradient(180deg, #ffffff12, #ffffff06); box-shadow: var(--shadow); font-weight:600}
+    .btn:hover{outline: var(--ring)}
+    .btn.primary{background:linear-gradient(180deg, #7c9cff, #5976ff); color:#0b0f26; border:none}
+
+    /* Card sections */
+    section{padding:30px 0}
+    .card{background:linear-gradient(180deg, var(--card), var(--soft)); border:1px solid #ffffff12; border-radius: var(--radius); box-shadow: var(--shadow)}
+    .section-head{display:flex; align-items:end; justify-content:space-between; gap:18px; margin-bottom:18px}
+    .section-head h2{margin:0; font-size: clamp(20px, 3.5vw, 28px)}
+    .section-head p{margin:0; color:var(--muted)}
+
+    /* About */
+    .about{display:grid; grid-template-columns: .9fr 1.1fr; gap:20px}
+    .about .me{padding:22px}
+    .about .me p{color:var(--muted)}
+    .about .facts{display:grid; grid-template-columns: repeat(2, 1fr); gap:12px}
+    .fact{padding:16px; border-radius:14px; border:1px solid #ffffff12; background:#ffffff06}
+    .fact .k{display:block; font-weight:800; font-size:1.5rem}
+    .fact .v{color:var(--muted); font-size:.95rem}
+
+    /* Projects */
+    .grid{display:grid; grid-template-columns: repeat(3, 1fr); gap:16px}
+    .project{display:flex; flex-direction:column; overflow:hidden}
+    .project .cover{aspect-ratio: 16/9; background:#0b0f26; display:grid; place-items:center}
+    .project .cover span{opacity:.7}
+    .project .body{padding:14px}
+    .project h3{margin:0 0 6px}
+    .meta{display:flex; gap:8px; flex-wrap:wrap; color:var(--muted); font-size:.9rem}
+
+    /* Skills */
+    .chips{display:flex; gap:10px; flex-wrap:wrap}
+    .chip{padding:8px 12px; border-radius:999px; border:1px solid #ffffff22; background:#ffffff0a}
+
+    /* Contact */
+    .contact-wrap{display:grid; grid-template-columns: 1.1fr .9fr; gap:16px}
+    form{display:grid; gap:12px}
+    input, textarea{padding:12px 14px; border-radius:12px; border:1px solid #ffffff22; background:#ffffff08; color:var(--text)}
+    input::placeholder, textarea::placeholder{color:#cbd1ff88}
+    textarea{min-height:120px; resize:vertical}
+    .muted{color:var(--muted)}
+
+    /* Footer */
+    footer{padding:28px 0 60px; color:#cbd1ffaa; font-size:.95rem}
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero{grid-template-columns: 1fr}
+      .about{grid-template-columns: 1fr}
+      .grid{grid-template-columns: 1fr 1fr}
+      .contact-wrap{grid-template-columns: 1fr}
+    }
+    @media (max-width: 600px){
+      .links{display:none}
+      .grid{grid-template-columns: 1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Kembali ke beranda">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Nama Kamu</span>
+      </a>
+      <nav class="links" aria-label="Navigasi utama">
+        <a href="#about">Tentang</a>
+        <a href="#projects">Proyek</a>
+        <a href="#skills">Skill</a>
+        <a href="#contact">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="tag"><span class="pill"></span> Tersedia untuk freelance</span>
+        <h1>Hi, saya <span style="color:var(--accent)">Nama Kamu</span>.<br>Front‑End Developer pemula yang suka bikin UI rapi.</h1>
+        <p>Saya fokus pada HTML & CSS sederhana, aksesibel, dan cepat. Di bawah ini ada beberapa proyek latihan yang bisa kamu cek.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">Lihat Proyek</a>
+          <a class="btn" href="#contact">Hubungi Saya</a>
+        </div>
+      </div>
+      <div class="card" style="padding:18px; display:grid; place-items:center">
+        <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?q=80&w=1200&auto=format&fit=crop" alt="Ilustrasi coding di laptop" style="border-radius:14px; border:1px solid #ffffff22">
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="section-head">
+        <h2>Tentang</h2>
+        <p>Ringkasan singkat</p>
+      </div>
+      <div class="about">
+        <article class="card me">
+          <h3>Siapa saya?</h3>
+          <p>Pelajar yang sedang mendalami pengembangan web. Saya suka menulis kode yang bersih dan mudah dirawat. Target saya: jadi Full‑Stack Developer profesional dan meningkatkan kemampuan bahasa Inggris & Arab.</p>
+        </article>
+        <div class="facts">
+          <div class="fact"><span class="k">1+</span><span class="v">Tahun belajar web</span></div>
+          <div class="fact"><span class="k">10+</span><span class="v">Proyek mini</span></div>
+          <div class="fact"><span class="k">100%</span><span class="v">Tanpa JavaScript</span></div>
+          <div class="fact"><span class="k">A11y</span><span class="v">Fokus aksesibilitas</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-head">
+        <h2>Proyek</h2>
+        <p>Beberapa karya latihan</p>
+      </div>
+      <div class="grid">
+        <article class="card project">
+          <div class="cover"><span>Gambar / screenshot</span></div>
+          <div class="body">
+            <h3>Landing Page Kursus</h3>
+            <p class="muted">Halaman promosi sederhana menggunakan grid responsif dan tipografi yang rapi.</p>
+            <div class="meta">
+              <span>HTML</span><span>CSS</span>
+              <a href="#" aria-label="Buka demo proyek">Live Demo</a>
+              <a href="#" aria-label="Buka repo proyek">Source</a>
+            </div>
+          </div>
+        </article>
+        <article class="card project">
+          <div class="cover"><span>Gambar / screenshot</span></div>
+          <div class="body">
+            <h3>Login Page Modern</h3>
+            <p class="muted">Form dengan efek glassmorphism ringan, fokus pada aksesibilitas.</p>
+            <div class="meta">
+              <span>HTML</span><span>CSS</span>
+              <a href="#">Live Demo</a>
+              <a href="#">Source</a>
+            </div>
+          </div>
+        </article>
+        <article class="card project">
+          <div class="cover"><span>Gambar / screenshot</span></div>
+          <div class="body">
+            <h3>Galeri Portofolio</h3>
+            <p class="muted">Grid foto responsif dengan rasio 1:1 dan hover halus.</p>
+            <div class="meta">
+              <span>HTML</span><span>CSS</span>
+              <a href="#">Live Demo</a>
+              <a href="#">Source</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="section-head">
+        <h2>Skill</h2>
+        <p>Alat yang saya gunakan</p>
+      </div>
+      <div class="card" style="padding:16px">
+        <div class="chips">
+          <span class="chip">HTML Semantik</span>
+          <span class="chip">CSS Layout (Grid/Flex)</span>
+          <span class="chip">Responsive Design</span>
+          <span class="chip">Aksesibilitas (ARIA)</span>
+          <span class="chip">Git & GitHub</span>
+          <span class="chip">UI/UX Dasar</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-head">
+        <h2>Kontak</h2>
+        <p>Yuk kerja bareng</p>
+      </div>
+      <div class="contact-wrap">
+        <div class="card" style="padding:18px">
+          <h3>Temukan saya</h3>
+          <p class="muted">Saya terbuka untuk kolaborasi dan proyek freelance kecil. Kirim email atau DM.</p>
+          <p>
+            <a class="btn" href="mailto:emailkamu@example.com">emailkamu@example.com</a>
+          </p>
+          <p class="muted">atau</p>
+          <p class="chips">
+            <a class="chip" href="#" aria-label="Buka profil GitHub">GitHub</a>
+            <a class="chip" href="#" aria-label="Buka profil LinkedIn">LinkedIn</a>
+            <a class="chip" href="#" aria-label="Buka profil Instagram">Instagram</a>
+          </p>
+        </div>
+        <form class="card" style="padding:18px" action="mailto:emailkamu@example.com" method="post" enctype="text/plain">
+          <label>
+            Nama
+            <input type="text" name="nama" placeholder="Nama lengkap" required>
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" placeholder="email@contoh.com" required>
+          </label>
+          <label>
+            Pesan
+            <textarea name="pesan" placeholder="Tulis pesanmu di sini…" required></textarea>
+          </label>
+          <button class="btn primary" type="submit">Kirim</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year">2025</span> • Nama Kamu • Dibuat dengan HTML & CSS
+    </div>
+  </footer>
+
+  <!-- Tidak ada JavaScript. Tahun bisa diganti manual jika perlu. -->
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard - Dream Kost</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{background:#f5f7fa;font-family:'Poppins',sans-serif;}
+.hidden{display:none;}
+.card-dashboard{border-radius:15px;background:#fff;box-shadow:0 10px 25px rgba(0,0,0,0.08);padding:30px;margin-bottom:25px;}
+.img-profil{width:60px;height:60px;object-fit:cover;border-radius:10px;margin-right:10px;}
+.table-hover tbody tr:hover{background:#f1f3f5;}
+.btn-sm{border-radius:8px;}
+.badge-paid{background:#28a745;}
+.badge-pending{background:#fd7e14;}
+.badge-unpaid{background:#dc3545;}
+.modal-img{width:100%;border-radius:12px;}
+</style>
+</head>
+
+<body>
+
+<div class="container my-5">
+
+<!-- LOGIN -->
+<div class="card card-dashboard mx-auto" style="max-width:400px;" id="loginSection">
+  <h3 class="text-center mb-3">Login Admin</h3>
+  <input id="adminUser" class="form-control mb-2" placeholder="Username">
+  <input id="adminPass" type="password" class="form-control mb-2" placeholder="Password">
+  <button class="btn btn-primary w-100" id="btnLogin">Login</button>
+  <small>admin / admin123</small>
+</div>
+
+<!-- DASHBOARD -->
+<div class="card card-dashboard hidden" id="dashboardSection">
+  <h3>Dashboard Admin</h3>
+
+  <div class="row mb-3">
+    <div class="col-md-4 mb-2">
+      <input type="month" id="monthPicker" class="form-control">
+    </div>
+    <div class="col-md-2">
+      <button class="btn btn-secondary w-100" id="btnShowAll">Lihat Semua</button>
+    </div>
+  </div>
+
+  <h5>Pembayaran</h5>
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover table-sm">
+      <thead class="table-dark">
+        <tr>
+          <th>Nama</th><th>Kamar</th><th>Bulan</th><th>Status</th><th>Bukti</th><th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="paymentTable"></tbody>
+    </table>
+  </div>
+
+  <h5 class="mt-4">Profil Customer</h5>
+  <table class="table table-bordered table-hover table-sm">
+    <thead class="table-dark">
+      <tr><th>Nama</th><th>Email</th><th>Kamar</th><th>Aksi</th></tr>
+    </thead>
+    <tbody id="profileTable"></tbody>
+  </table>
+
+  <h5 class="mt-4">Laporan Keuangan</h5>
+  <button class="btn btn-success mb-2" id="btnExportExcel">Export Excel</button>
+  <table class="table table-bordered table-hover table-sm">
+    <thead class="table-dark">
+      <tr><th>Nama</th><th>Email</th><th>Kamar</th><th>Bulan</th><th>Tahun</th><th>Status</th><th>Jumlah</th></tr>
+    </thead>
+    <tbody id="financeTable"></tbody>
+  </table>
+
+  <button class="btn btn-secondary w-100" id="btnLogout">Logout</button>
+</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="previewModal">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3 text-center">
+      <h5 id="previewTitle"></h5>
+      <img id="previewImg" class="modal-img mb-2">
+      <button class="btn btn-secondary w-100" data-bs-dismiss="modal">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+const loginSection = document.getElementById('loginSection');
+const dashboardSection = document.getElementById('dashboardSection');
+const paymentTable = document.getElementById('paymentTable');
+const profileTable = document.getElementById('profileTable');
+const financeTable = document.getElementById('financeTable');
+const monthPicker = document.getElementById('monthPicker');
+
+document.getElementById('btnLogin').onclick = loginAdmin;
+document.getElementById('btnLogout').onclick = logoutAdmin;
+document.getElementById('btnExportExcel').onclick = exportToExcel;
+document.getElementById('btnShowAll').onclick = () => {
+  monthPicker.value = '';
+  renderAll();
+};
+
+function loginAdmin(){
+  if(adminUser.value==='admin' && adminPass.value==='admin123'){
+    localStorage.setItem('admin','true');
+    showDashboard();
+  } else alert('Login salah');
+}
+
+function showDashboard(){
+  loginSection.classList.add('hidden');
+  dashboardSection.classList.remove('hidden');
+  renderAll();
+}
+
+function logoutAdmin(){
+  localStorage.removeItem('admin');
+  location.reload();
+}
+
+function getBookings(){
+  try{
+    return JSON.parse(localStorage.getItem('kostBookings')) || [];
+  }catch{
+    return [];
+  }
+}
+
+function renderAll(){
+  renderPayments();
+  renderProfiles();
+  renderFinance();
+}
+
+function renderPayments(){
+  const bookings = getBookings();
+  paymentTable.innerHTML='';
+
+  bookings.forEach(b=>{
+    (b.payments||[]).forEach(p=>{
+      p.status = p.status || 'Belum Bayar';
+      p.year = p.year || new Date().getFullYear();
+
+      if(monthPicker.value){
+        const [y,m] = monthPicker.value.split('-');
+        if(String(p.year)!==y) return;
+      }
+
+      const badge =
+        p.status==='Lunas'?'badge-paid':
+        p.status==='Menunggu Konfirmasi'?'badge-pending':'badge-unpaid';
+
+      paymentTable.innerHTML+=`
+      <tr>
+        <td>${b.name}</td>
+        <td>${b.roomNumber}</td>
+        <td>${p.month} ${p.year}</td>
+        <td><span class="badge ${badge}">${p.status}</span></td>
+        <td>
+          <button class="btn btn-primary btn-sm" ${p.bukti?'':'disabled'}
+          onclick="preview('${p.bukti}','Bukti ${b.name}')">Lihat</button>
+        </td>
+        <td>
+          <button class="btn btn-success btn-sm" ${p.status==='Lunas'?'disabled':''}
+          onclick="approvePayment('${b.email}','${p.month}',${p.year})">LUNASKAN</button>
+        </td>
+      </tr>`;
+    });
+  });
+}
+
+function renderProfiles(){
+  const bookings = getBookings();
+  profileTable.innerHTML='';
+  bookings.forEach(b=>{
+    profileTable.innerHTML+=`
+    <tr>
+      <td><img src="${b.fotoProfil||'https://via.placeholder.com/60'}" class="img-profil">${b.name}</td>
+      <td>${b.email}</td>
+      <td>${b.roomNumber}</td>
+      <td>
+        <button class="btn btn-primary btn-sm" onclick="preview('${b.fotoKTP}','KTP ${b.name}')">KTP</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteProfile('${b.email}')">Hapus</button>
+      </td>
+    </tr>`;
+  });
+}
+
+function renderFinance(){
+  const bookings = getBookings();
+  financeTable.innerHTML='';
+  bookings.forEach(b=>{
+    (b.payments||[]).forEach(p=>{
+      financeTable.innerHTML+=`
+      <tr>
+        <td>${b.name}</td>
+        <td>${b.email}</td>
+        <td>${b.roomNumber}</td>
+        <td>${p.month}</td>
+        <td>${p.year}</td>
+        <td>${p.status}</td>
+        <td>${p.amount||0}</td>
+      </tr>`;
+    });
+  });
+}
+
+window.approvePayment=(email,month,year)=>{
+  const bookings = getBookings();
+  const user = bookings.find(b=>b.email===email);
+  if(!user) return;
+  const pay = user.payments.find(p=>p.month===month && p.year===year);
+  if(!pay) return;
+  pay.status='Lunas';
+  localStorage.setItem('kostBookings',JSON.stringify(bookings));
+  renderAll();
+};
+
+window.deleteProfile=(email)=>{
+  if(!confirm('Hapus profil?')) return;
+  let bookings = getBookings().filter(b=>b.email!==email);
+  localStorage.setItem('kostBookings',JSON.stringify(bookings));
+  renderAll();
+};
+
+window.preview=(src,title)=>{
+  if(!src) return alert('Tidak ada gambar');
+  previewTitle.textContent=title;
+  previewImg.src=src;
+  previewImg.onerror=()=>previewImg.src='https://via.placeholder.com/400';
+  new bootstrap.Modal(previewModal).show();
+};
+
+function exportToExcel(){
+  const data=[];
+  getBookings().forEach(b=>{
+    (b.payments||[]).forEach(p=>{
+      data.push({
+        Nama:b.name, Email:b.email, Kamar:b.roomNumber,
+        Bulan:p.month, Tahun:p.year, Status:p.status, Jumlah:p.amount||0
+      });
+    });
+  });
+  if(!data.length) return alert('Data kosong');
+  const ws=XLSX.utils.json_to_sheet(data);
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,ws,'Laporan');
+  XLSX.writeFile(wb,'Laporan_DreamKost.xlsx');
+}
+
+if(localStorage.getItem('admin')) showDashboard();
+});
+</script>
+</body>
+</html>

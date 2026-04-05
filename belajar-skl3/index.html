@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>RPG Inventory System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-ui">
+        <h1>🎒 Isi Tas Hero</h1>
+
+        <div class="menu-tab">
+            <button class="tombol-tas terpilih" data-kategori="senjata">⚔️ Senjata</button>
+            <button class="tombol-tas" data-kategori="armor">🛡️ Armor</button>
+            <button class="tombol-tas" data-kategori="potion">🧪 Potion</button>
+        </div>
+
+        <div class="layar-tas">
+            
+            <div id="senjata" class="isi-tas muncul">
+                <h2>Koleksi Pedang</h2>
+                <ul>
+                    <li>Excalibur (Atk +100)</li>
+                    <li>Pedang Kayu (Atk +5)</li>
+                    <li>Keris Sakti (Atk +50)</li>
+                </ul>
+            </div>
+
+            <div id="armor" class="isi-tas">
+                <h2>Koleksi Pelindung</h2>
+                <ul>
+                    <li>Baju Besi (Def +80)</li>
+                    <li>Jubah Penyihir (Def +30)</li>
+                    <li>Kaos Oblong (Def +1)</li>
+                </ul>
+            </div>
+
+            <div id="potion" class="isi-tas">
+                <h2>Ramuan Obat</h2>
+                <ul>
+                    <li>Health Potion (HP +50)</li>
+                    <li>Mana Potion (MP +50)</li>
+                    <li>Elixir (Full Restore)</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

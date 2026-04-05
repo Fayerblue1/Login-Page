@@ -1,0 +1,77 @@
+.contact-section {
+    background: #f5f9fc;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Title */
+.contact-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #0a2a66;
+    position: relative;
+}
+
+.contact-title::after {
+    content: "";
+    width: 80px;
+    height: 4px;
+    background: #d4a017;
+    display: block;
+    margin: 8px auto 0;
+    border-radius: 2px;
+}
+
+/* Form Inputs */
+.custom-input {
+    border: 1px solid #d9e1ea;
+    padding: 12px;
+    border-radius: 6px;
+    background: #ffffff;
+    font-size: 14px;
+}
+
+/* Send Button */
+.send-btn {
+    background: #d4a017;
+    color: #000;
+    font-weight: 600;
+    padding: 14px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+.send-btn:hover {
+    opacity: 0.85;
+}
+
+/* Info Box */
+.info-box i {
+    font-size: 24px;
+    color: #d4a017;
+    margin-right: 15px;
+}
+
+.info-box h5 {
+    color: #0a2a66;
+    font-weight: 700;
+}
+
+.info-box p {
+    color: #444;
+}
+
+/* Social Icons */
+.social-icons a {
+    color: black;
+    background: #d4a017;
+    padding: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+    font-size: 18px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.social-icons a:hover {
+    opacity: 0.8;
+}

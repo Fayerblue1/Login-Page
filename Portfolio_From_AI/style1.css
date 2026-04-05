@@ -1,0 +1,163 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #f4f4f4;
+  color: #222;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: #2b4840;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+.navbar .logo {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+.navbar a {
+  color: #fff;
+  text-decoration: none;
+}
+.btn-download {
+  background: #fff;
+  color: #2b4840;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* ===== HERO ===== */
+.hero {
+  background: #2b4840;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  padding: 3rem 2rem;
+  flex-wrap: wrap;
+}
+.hero-text {
+  max-width: 500px;
+}
+.hero-text .hello {
+  letter-spacing: 3px;
+}
+.hero-text h1 {
+  font-size: 2.5rem;
+  margin: 0.5rem 0;
+}
+.hero-text .desc {
+  margin-bottom: 1.5rem;
+}
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+}
+.btn-primary {
+  background: #fff;
+  color: #2b4840;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  text-decoration: none;
+}
+.btn-link {
+  color: #fff;
+  text-decoration: none;
+}
+
+.hero-image {
+  position: relative;
+}
+.hero-image img {
+  border-radius: 50%;
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+}
+.hero-image .badge {
+  position: absolute;
+  bottom: -10px;
+  left: -10px;
+  background: #fff;
+  color: #2b4840;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* ===== ABOUT ===== */
+.about {
+  background: #fff;
+  margin: 2rem;
+  padding: 2rem;
+  border-radius: 10px;
+}
+.about h2 {
+  font-size: 2rem;
+}
+.about .subtitle {
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+.about-content {
+  margin-bottom: 2rem;
+}
+.about-content .btn-download {
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+.about-content .socials a {
+  margin-right: 0.5rem;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+.about-content .about-text {
+  margin: 1rem 0;
+}
+.signature {
+  font-family: 'Brush Script MT', cursive;
+  font-size: 1.5rem;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.info-item {
+  background: #f1f1f1;
+  padding: 0.75rem;
+  border-radius: 5px;
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.skill {
+  background: #e8f5ef;
+  text-align: center;
+  padding: 1rem;
+  border-radius: 10px;
+}
+.skill strong {
+  font-size: 1.5rem;
+}
